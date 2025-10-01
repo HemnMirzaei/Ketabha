@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>کتاب‌ها | کتاب ها دات شاپ</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #6d4c41;
+            --secondary-color: #8d6e63;
+            --accent-color: #d7ccc8;
+            --light-color: #f5f5f5;
+            --dark-color: #4e342e;
+            --success-color: #4caf50;
+        }
+        
+        * {
+            font-family: 'Vazirmatn', sans-serif;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5, .lalezar {
+            font-family: 'Lalezar', cursive;
+        }
+        
+        /* Navbar Styles */
+        .navbar {
+            background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            padding: 15px 0;
+            transition: all 0.3s ease;
+        }
+        
+        .navbar.scrolled {
+            padding: 10px 0;
+            background: rgba(109, 76, 65, 0.95);
+            backdrop-filter: blur(10px);
+        }
+        
+        .navbar-brand {
+            font-size: 1.8rem;
+            color: white !important;
+        }
+        
+        .nav-link {
+            color: rgba(255, 255, 255, 0.85) !important;
+            font-weight: 500;
+            margin: 0 8px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-link:hover {
+            color: white !important;
+            transform: translateY(-2px);
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background-color: white;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+            color: white;
+            padding: 80px 0 40px;
+            margin-bottom: 40px;
+        }
+        
+        .page-title {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Search and Filter Section */
+        .search-section {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            margin-bottom: 30px;
+            position: sticky;
+            top: 20px;
+        }
+        
+        .search-title {
+            color: var(--dark-color);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--accent-color);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-label {
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: var(--dark-color);
+        }
+        
+        .form-control, .form-select {
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 10px 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.2rem rgba(109, 76, 65, 0.25);
+        }
+        
+        .search-btn {
+            background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+            border: none;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-weight: 500;
+            width: 100%;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+        
+        .search-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 15px rgba(109, 76, 65, 0.3);
+        }
+        
+        /* Books Grid */
+        .book-card {
+            border: none;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            height: 100%;
+            margin-bottom: 25px;
+        }
+        
+        .book-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .book-image {
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .book-card:hover .book-image {
+            transform: scale(1.05);
+        }
+        
+        .book-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--success-color);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(76, 175, 80, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(76, 175, 80, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(76, 175, 80, 0); }
+        }
+        
+        .price {
+            color: var(--primary-color);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .old-price {
+            text-decoration: line-through;
+            color: #999;
+            font-size: 0.9rem;
+            margin-left: 8px;
+        }
+        
+        .book-meta {
+            font-size: 0.85rem;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        
+        /* Pagination */
+        .pagination {
+            justify-content: center;
+            margin-top: 40px;
+        }
+        
+        .page-link {
+            color: var(--primary-color);
+            border: 1px solid #ddd;
+            padding: 8px 16px;
+            margin: 0 4px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .page-link:hover {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+        
+        .page-item.active .page-link {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+        
+        /* Results Info */
+        .results-info {
+            background: white;
+            border-radius: 8px;
+            padding: 15px 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark-color);
+            color: white;
+            padding: 60px 0 20px;
+            margin-top: 60px;
+        }
+        
+        .footer-links h5 {
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .footer-links h5::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            right: 0;
+            width: 40px;
+            height: 2px;
+            background: var(--accent-color);
+        }
+        
+        .footer-links ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+            padding-right: 5px;
+        }
+        
+        /* Cart Badge */
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--success-color);
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-5px);}
+            60% {transform: translateY(-3px);}
+        }
+        
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            .page-title {
+                font-size: 2rem;
+            }
+            
+            .search-section {
+                position: static;
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand lalezar" href="index.html">
+                <i class="fas fa-book me-2"></i>کتاب ها دات شاپ
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">خانه</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="books.html">کتاب‌ها</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="categories.html">دسته‌بندی‌ها</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">درباره ما</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">تماس با ما</a>
+                    </li>
+                    <li class="nav-item position-relative">
+                        <a class="nav-link" href="cart.html">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="cart-badge">3</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h1 class="page-title lalezar animate__animated animate__fadeInDown">کتاب‌ها</h1>
+                    <p class="lead animate__animated animate__fadeInUp animate__delay-1s">جستجو در میان هزاران کتاب و پیدا کردن کتاب مورد علاقه شما</p>
+                </div>
+                <div class="col-lg-4 text-center animate__animated animate__zoomIn animate__delay-1s">
+                    <i class="fas fa-book-open display-1"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="row">
+            <!-- Search and Filters Sidebar -->
+            <div class="col-lg-4">
+                <div class="search-section animate__animated animate__fadeInLeft">
+                    <h4 class="search-title lalezar">جستجو و فیلترها</h4>
+                    
+                    <form id="searchForm">
+                        <div class="form-group">
+                            <label for="searchKeyword" class="form-label">جستجوی کتاب</label>
+                            <input type="text" class="form-control" id="searchKeyword" placeholder="عنوان کتاب، نویسنده، ناشر...">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="category" class="form-label">دسته‌بندی</label>
+                            <select class="form-select" id="category">
+                                <option value="">همه دسته‌بندی‌ها</option>
+                                <option value="psychology">روانشناسی</option>
+                                <option value="programming">برنامه‌نویسی</option>
+                                <option value="novel">رمان و داستان</option>
+                                <option value="business">کسب و کار</option>
+                                <option value="health">سلامت و تناسب اندام</option>
+                                <option value="education">آموزشی</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="subcategory" class="form-label">زیردسته‌بندی</label>
+                            <select class="form-select" id="subcategory">
+                                <option value="">همه زیردسته‌ها</option>
+                                <option value="self-help">خودیاری</option>
+                                <option value="fiction">داستانی</option>
+                                <option value="non-fiction">غیرداستانی</option>
+                                <option value="biography">زندگینامه</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="language" class="form-label">زبان کتاب</label>
+                            <select class="form-select" id="language">
+                                <option value="">همه زبان‌ها</option>
+                                <option value="persian">فارسی</option>
+                                <option value="english">انگلیسی</option>
+                                <option value="arabic">عربی</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="publisher" class="form-label">ناشر</label>
+                            <select class="form-select" id="publisher">
+                                <option value="">همه ناشران</option>
+                                <option value="cheshmeh">نشر چشمه</option>
+                                <option value="niloufar">نیلوفر</option>
+                                <option value="amirkabir">امیرکبیر</option>
+                                <option value="jangal">جنگل</option>
+                            </select>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="minYear" class="form-label">حداقل سال انتشار</label>
+                                    <input type="number" class="form-control" id="minYear" min="1900" max="2023" placeholder="1900">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="maxYear" class="form-label">حداکثر سال انتشار</label>
+                                    <input type="number" class="form-control" id="maxYear" min="1900" max="2023" placeholder="2023">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="search-btn lalezar">
+                            <i class="fas fa-search me-2"></i>جستجو
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Books List -->
+            <div class="col-lg-8">
+                <div class="results-info animate__animated animate__fadeIn">
+                    <div>
+                        <span id="resultsCount">۴۸</span> کتاب یافت شد
+                    </div>
+                    <div>
+                        <select class="form-select form-select-sm d-inline-block w-auto">
+                            <option>مرتب‌سازی بر اساس: محبوب‌ترین</option>
+                            <option>جدیدترین</option>
+                            <option>پرفروش‌ترین</option>
+                            <option>ارزان‌ترین</option>
+                            <option>گران‌ترین</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="row" id="booksContainer">
+                    <!-- Book items will be dynamically loaded here -->
+                </div>
+                
+                <!-- Pagination -->
+                <nav aria-label="Page navigation">
+                    <ul class="pagination animate__animated animate__fadeInUp">
+                        <li class="page-item disabled">
+                            <a class="page-link" href="#" tabindex="-1" aria-disabled="true">قبلی</a>
+                        </li>
+                        <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                        <li class="page-item"><a class="page-link" href="#">2</a></li>
+                        <li class="page-item"><a class="page-link" href="#">3</a></li>
+                        <li class="page-item">
+                            <a class="page-link" href="#">بعدی</a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <h5 class="lalezar"><i class="fas fa-book me-2"></i>کتاب ها دات شاپ</h5>
+                    <p class="mt-3">فروشگاه اینترنتی تخصصی کتاب با بیش از ۱۰,۰۰۰ عنوان کتاب در دسته‌بندی‌های مختلف</p>
+                </div>
+                
+                <div class="col-lg-2 col-md-6 mb-4 footer-links">
+                    <h5>لینک‌های مفید</h5>
+                    <ul>
+                        <li><a href="index.html">خانه</a></li>
+                        <li><a href="books.html">کتاب‌ها</a></li>
+                        <li><a href="categories.html">دسته‌بندی‌ها</a></li>
+                        <li><a href="about.html">درباره ما</a></li>
+                        <li><a href="contact.html">تماس با ما</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 mb-4 footer-links">
+                    <h5>خدمات مشتریان</h5>
+                    <ul>
+                        <li><a href="#">پیگیری سفارش</a></li>
+                        <li><a href="#">روش‌های پرداخت</a></li>
+                        <li><a href="#">شرایط بازگرداندن کالا</a></li>
+                        <li><a href="#">سوالات متداول</a></li>
+                        <li><a href="#">قوانین و مقررات</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 mb-4 footer-links">
+                    <h5>تماس با ما</h5>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt me-2"></i> تهران، خیابان انقلاب</li>
+                        <li><i class="fas fa-phone me-2"></i> ۰۲۱-۱۲۳۴۵۶۷۸</li>
+                        <li><i class="fas fa-envelope me-2"></i> info@ketabha.shop</li>
+                        <li><i class="fas fa-clock me-2"></i> همه روزه ۹ صبح تا ۹ شب</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="text-center mt-5 pt-3 border-top">
+                <p>© ۱۴۰۳ - کلیه حقوق برای کتاب ها دات شاپ محفوظ است.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JS -->
+    <script>
+        // Sample book data
+        const books = [
+            {
+                id: 1,
+                title: "هنر ظریف رهایی از دغدغه‌ها",
+                author: "مارک منسون",
+                publisher: "نشر چشمه",
+                year: 1400,
+                language: "فارسی",
+                category: "psychology",
+                price: 65000,
+                oldPrice: 75000,
+                image: "https://images.unsplash.com/photo-1544947950-fa07a98d237f?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80",
+                badge: "پرفروش"
+            },
+            {
+                id: 2,
+                title: "قدرت عادت",
+                author: "چارلز داهیگ",
+                publisher: "نیلوفر",
+                year: 1399,
+                language: "فارسی",
+                category: "psychology",
+                price: 55000,
+                oldPrice: 70000,
+                image: "https://images.unsplash.com/photo-1532012197267-da84d127e765?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80",
+                badge: "تخفیف ویژه"
+            },
+            {
+                id: 3,
+                title: "شازده کوچولو",
+                author: "آنتوان دو سنت اگزوپری",
+                publisher: "امیرکبیر",
+                year: 1398,
+                language: "فارسی",
+                category: "novel",
+                price: 45000,
+                oldPrice: null,
+                image: "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80",
+                badge: null
+            },
+            {
+                id: 4,
+                title: "انسان در جستجوی معنا",
+                author: "ویکتور فرانکل",
+                publisher: "جنگل",
+                year: 1401,
+                language: "فارسی",
+                category: "psychology",
+                price: 60000,
+                oldPrice: null,
+                image: "https://images.unsplash.com/photo-1512820790803-83ca734da794?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80",
+                badge: "جدید"
+            },
+            {
+                id: 5,
+                title: "کیمیاگر",
+                author: "پائولو کوئیلو",
+                publisher: "کاروان",
+                year: 1397,
+                language: "فارسی",
+                category: "novel",
+                price: 50000,
+                oldPrice: 60000,
+                image: "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80",
+                badge: "پرفروش"
+            },
+            {
+                id: 6,
+                title: "اثر مرکب",
+                author: "دارن هاردی",
+                publisher: "آوین",
+                year: 1400,
+                language: "فارسی",
+                category: "business",
+                price: 70000,
+                oldPrice: null,
+                image: "https://images.unsplash.com/photo-1589998059171-988d887df646?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80",
+                badge: null
+            },
+            {
+                id: 7,
+                title: "ملت عشق",
+                author: "الیف شافاک",
+                publisher: "ققنوس",
+                year: 1399,
+                language: "فارسی",
+                category: "novel",
+                price: 80000,
+                oldPrice: 90000,
+                image: "https://images.unsplash.com/photo-1516979187457-637abb4f9353?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80",
+                badge: "تخفیف ویژه"
+            },
+            {
+                id: 8,
+                title: "ناطور دشت",
+                author: "جروم دیوید سلینجر",
+                publisher: "امیرکبیر",
+                year: 1396,
+                language: "فارسی",
+                category: "novel",
+                price: 40000,
+                oldPrice: null,
+                image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80",
+                badge: null
+            }
+        ];
+
+        // Function to render books
+        function renderBooks(booksToRender) {
+            const container = document.getElementById('booksContainer');
+            container.innerHTML = '';
+            
+            booksToRender.forEach(book => {
+                const bookCard = `
+                    <div class="col-md-6 mb-4">
+                        <div class="book-card animate__animated animate__fadeInUp">
+                            <div class="position-relative">
+                                <img src="${book.image}" class="card-img-top book-image" alt="${book.title}">
+                                ${book.badge ? `<span class="book-badge">${book.badge}</span>` : ''}
+                            </div>
+                            <div class="card-body">
+                                <h5 class="card-title">${book.title}</h5>
+                                <p class="book-meta"><i class="fas fa-user-edit me-1"></i> ${book.author}</p>
+                                <p class="book-meta"><i class="fas fa-building me-1"></i> ${book.publisher} - ${book.year}</p>
+                                <p class="book-meta"><i class="fas fa-language me-1"></i> ${book.language}</p>
+                                <div class="d-flex justify-content-between align-items-center mt-3">
+                                    <div>
+                                        <span class="price">${book.price.toLocaleString()} تومان</span>
+                                        ${book.oldPrice ? `<span class="old-price">${book.oldPrice.toLocaleString()} تومان</span>` : ''}
+                                    </div>
+                                    <a href="#" class="btn btn-primary add-to-cart" data-id="${book.id}">
+                                        <i class="fas fa-cart-plus me-2"></i>خرید
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                container.innerHTML += bookCard;
+            });
+            
+            // Update results count
+            document.getElementById('resultsCount').textContent = booksToRender.length;
+            
+            // Add event listeners to add-to-cart buttons
+            document.querySelectorAll('.add-to-cart').forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const bookId = this.getAttribute('data-id');
+                    addToCart(bookId);
+                });
+            });
+        }
+
+        // Function to add book to cart
+        function addToCart(bookId) {
+            const cartBadge = document.querySelector('.cart-badge');
+            let count = parseInt(cartBadge.textContent);
+            count++;
+            cartBadge.textContent = count;
+            
+            // Animation effect
+            cartBadge.style.animation = 'none';
+            setTimeout(() => {
+                cartBadge.style.animation = 'bounce 2s infinite';
+            }, 10);
+            
+            // Button feedback
+            const button = document.querySelector(`.add-to-cart[data-id="${bookId}"]`);
+            const originalText = button.innerHTML;
+            button.innerHTML = '<i class="fas fa-check me-2"></i>افزوده شد!';
+            button.classList.remove('btn-primary');
+            button.classList.add('btn-success');
+            
+            setTimeout(() => {
+                button.innerHTML = originalText;
+                button.classList.remove('btn-success');
+                button.classList.add('btn-primary');
+            }, 2000);
+        }
+
+        // Function to filter books based on search criteria
+        function filterBooks() {
+            const keyword = document.getElementById('searchKeyword').value.toLowerCase();
+            const category = document.getElementById('category').value;
+            const language = document.getElementById('language').value;
+            const publisher = document.getElementById('publisher').value;
+            const minYear = document.getElementById('minYear').value;
+            const maxYear = document.getElementById('maxYear').value;
+            
+            const filteredBooks = books.filter(book => {
+                // Keyword search (title, author, publisher)
+                const keywordMatch = !keyword || 
+                    book.title.toLowerCase().includes(keyword) ||
+                    book.author.toLowerCase().includes(keyword) ||
+                    book.publisher.toLowerCase().includes(keyword);
+                
+                // Category filter
+                const categoryMatch = !category || book.category === category;
+                
+                // Language filter
+                const languageMatch = !language || book.language === language;
+                
+                // Publisher filter
+                const publisherMatch = !publisher || book.publisher === publisher;
+                
+                // Year range filter
+                const minYearMatch = !minYear || book.year >= parseInt(minYear);
+                const maxYearMatch = !maxYear || book.year <= parseInt(maxYear);
+                
+                return keywordMatch && categoryMatch && languageMatch && publisherMatch && minYearMatch && maxYearMatch;
+            });
+            
+            renderBooks(filteredBooks);
+        }
+
+        // Initial render
+        document.addEventListener('DOMContentLoaded', function() {
+            renderBooks(books);
+            
+            // Add event listener to search form
+            document.getElementById('searchForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                filterBooks();
+            });
+            
+            // Add event listeners to filter inputs for real-time filtering
+            document.querySelectorAll('#searchForm input, #searchForm select').forEach(input => {
+                input.addEventListener('input', filterBooks);
+                input.addEventListener('change', filterBooks);
+            });
+            
+            // Navbar scroll effect
+            window.addEventListener('scroll', function() {
+                const navbar = document.querySelector('.navbar');
+                if (window.scrollY > 50) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

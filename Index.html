@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>کتاب ها دات شاپ | فروشگاه اینترنتی کتاب</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #6d4c41;
+            --secondary-color: #8d6e63;
+            --accent-color: #d7ccc8;
+            --light-color: #f5f5f5;
+            --dark-color: #4e342e;
+            --success-color: #4caf50;
+        }
+        
+        * {
+            font-family: 'Vazirmatn', sans-serif;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5, .lalezar {
+            font-family: 'Lalezar', cursive;
+        }
+        
+        /* Navbar Styles */
+        .navbar {
+            background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            padding: 15px 0;
+            transition: all 0.3s ease;
+        }
+        
+        .navbar.scrolled {
+            padding: 10px 0;
+            background: rgba(109, 76, 65, 0.95);
+            backdrop-filter: blur(10px);
+        }
+        
+        .navbar-brand {
+            font-size: 1.8rem;
+            color: white !important;
+        }
+        
+        .nav-link {
+            color: rgba(255, 255, 255, 0.85) !important;
+            font-weight: 500;
+            margin: 0 8px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-link:hover {
+            color: white !important;
+            transform: translateY(-2px);
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background-color: white;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+            color: white;
+            padding: 100px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.1" d="M0,96L48,112C96,128,192,160,288,186.7C384,213,480,235,576,213.3C672,192,768,128,864,128C960,128,1056,192,1152,197.3C1248,203,1344,149,1392,122.7L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero-title {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+        }
+        
+        .hero-subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+        
+        .floating-book {
+            position: absolute;
+            font-size: 8rem;
+            opacity: 0.2;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .floating-book:nth-child(1) {
+            top: 10%;
+            right: 10%;
+            animation-delay: 0s;
+        }
+        
+        .floating-book:nth-child(2) {
+            bottom: 10%;
+            left: 10%;
+            animation-delay: 2s;
+        }
+        
+        .floating-book:nth-child(3) {
+            top: 40%;
+            left: 15%;
+            animation-delay: 4s;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+        
+        /* Featured Books Section */
+        .section-title {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 3rem;
+            color: var(--dark-color);
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            right: 0;
+            width: 60%;
+            height: 4px;
+            background: linear-gradient(to left, var(--primary-color), var(--accent-color));
+            border-radius: 2px;
+        }
+        
+        .book-card {
+            border: none;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            height: 100%;
+        }
+        
+        .book-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .book-image {
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .book-card:hover .book-image {
+            transform: scale(1.05);
+        }
+        
+        .book-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--success-color);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(76, 175, 80, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(76, 175, 80, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(76, 175, 80, 0); }
+        }
+        
+        .price {
+            color: var(--primary-color);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .old-price {
+            text-decoration: line-through;
+            color: #999;
+            font-size: 0.9rem;
+            margin-left: 8px;
+        }
+        
+        /* Categories Section */
+        .categories-section {
+            background-color: var(--light-color);
+            padding: 80px 0;
+        }
+        
+        .category-card {
+            background: white;
+            border-radius: 12px;
+            padding: 30px 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            height: 100%;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .category-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .category-card:hover .category-icon {
+            transform: scale(1.2) rotate(5deg);
+        }
+        
+        /* Testimonials Section */
+        .testimonial-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            margin: 15px 0;
+            transition: all 0.3s ease;
+            border-right: 4px solid var(--primary-color);
+        }
+        
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 15px;
+            color: #555;
+        }
+        
+        .testimonial-author {
+            font-weight: bold;
+            color: var(--dark-color);
+        }
+        
+        /* Newsletter Section */
+        .newsletter-section {
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+            color: white;
+            padding: 70px 0;
+        }
+        
+        .newsletter-form {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .form-control {
+            border-radius: 30px 0 0 30px;
+            border: none;
+            padding: 12px 20px;
+        }
+        
+        .newsletter-btn {
+            border-radius: 0 30px 30px 0;
+            border: none;
+            background: var(--dark-color);
+            color: white;
+            padding: 12px 25px;
+            transition: all 0.3s ease;
+        }
+        
+        .newsletter-btn:hover {
+            background: #3e2723;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark-color);
+            color: white;
+            padding: 60px 0 20px;
+        }
+        
+        .footer-links h5 {
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .footer-links h5::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            right: 0;
+            width: 40px;
+            height: 2px;
+            background: var(--accent-color);
+        }
+        
+        .footer-links ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+            padding-right: 5px;
+        }
+        
+        .social-icons a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            margin-left: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icons a:hover {
+            background: var(--primary-color);
+            transform: translateY(-5px);
+        }
+        
+        /* Cart Badge */
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--success-color);
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-5px);}
+            60% {transform: translateY(-3px);}
+        }
+        
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .back-to-top.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .back-to-top:hover {
+            background: var(--dark-color);
+            transform: translateY(-5px);
+        }
+        
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .floating-book {
+                font-size: 5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Back to Top Button -->
+    <div class="back-to-top">
+        <i class="fas fa-chevron-up"></i>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand lalezar" href="#">
+                <i class="fas fa-book me-2"></i>کتاب ها دات شاپ
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#">خانه</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#featured">کتاب‌های ویژه</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#categories">دسته‌بندی‌ها</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#testimonials">نظرات مشتریان</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">تماس با ما</a>
+                    </li>
+                    <li class="nav-item position-relative">
+                        <a class="nav-link" href="#">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="cart-badge">3</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="floating-book">
+            <i class="fas fa-book"></i>
+        </div>
+        <div class="floating-book">
+            <i class="fas fa-book-open"></i>
+        </div>
+        <div class="floating-book">
+            <i class="fas fa-bookmark"></i>
+        </div>
+        
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 hero-content">
+                    <h1 class="hero-title lalezar animate__animated animate__fadeInDown">به دنیای بی‌پایان کتاب‌ها خوش آمدید</h1>
+                    <p class="hero-subtitle animate__animated animate__fadeInUp animate__delay-1s">در کتاب ها دات شاپ، هزاران کتاب در دسته‌بندی‌های مختلف در انتظار شماست. با بهترین قیمت‌ها و سریع‌ترین ارسال.</p>
+                    <div class="animate__animated animate__fadeInUp animate__delay-2s">
+                        <a href="#featured" class="btn btn-light btn-lg me-3">مشاهده کتاب‌ها</a>
+                        <a href="#categories" class="btn btn-outline-light btn-lg">دسته‌بندی‌ها</a>
+                    </div>
+                </div>
+                <div class="col-lg-6 text-center animate__animated animate__zoomIn animate__delay-1s">
+                    <img src="https://cdn.pixabay.com/photo/2015/11/19/21/10/glasses-1052010_1280.jpg" alt="کتاب‌ها" class="img-fluid rounded-3 shadow-lg" style="max-height: 400px;">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Books Section -->
+    <section id="featured" class="py-5">
+        <div class="container">
+            <h2 class="text-center section-title lalezar animate__animated animate__fadeIn">کتاب‌های ویژه</h2>
+            
+            <div class="row">
+                <!-- Book 1 -->
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <div class="book-card animate__animated animate__fadeInUp">
+                        <div class="position-relative">
+                            <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" class="card-img-top book-image" alt="نام کتاب">
+                            <span class="book-badge">پرفروش</span>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">هنر ظریف رهایی از دغدغه‌ها</h5>
+                            <p class="card-text">کتابی درباره روش‌های کاهش استرس و افزایش بهره‌وری در زندگی روزمره</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <span class="price">۶۵,۰۰۰ تومان</span>
+                                    <span class="old-price">۷۵,۰۰۰ تومان</span>
+                                </div>
+                                <a href="#" class="btn btn-primary"><i class="fas fa-cart-plus me-2"></i>خرید</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Book 2 -->
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <div class="book-card animate__animated animate__fadeInUp animate__delay-1s">
+                        <div class="position-relative">
+                            <img src="https://images.unsplash.com/photo-1532012197267-da84d127e765?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" class="card-img-top book-image" alt="نام کتاب">
+                            <span class="book-badge">تخفیف ویژه</span>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">قدرت عادت</h5>
+                            <p class="card-text">چرا کارهایی را انجام می‌دهیم و چگونه می‌توانیم عادات خود را تغییر دهیم</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <span class="price">۵۵,۰۰۰ تومان</span>
+                                    <span class="old-price">۷۰,۰۰۰ تومان</span>
+                                </div>
+                                <a href="#" class="btn btn-primary"><i class="fas fa-cart-plus me-2"></i>خرید</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Book 3 -->
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <div class="book-card animate__animated animate__fadeInUp animate__delay-2s">
+                        <div class="position-relative">
+                            <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" class="card-img-top book-image" alt="نام کتاب">
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">شازده کوچولو</h5>
+                            <p class="card-text">داستان فلسفی و زیبای شازده کوچولو به قلم آنتوان دو سنت اگزوپری</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <span class="price">۴۵,۰۰۰ تومان</span>
+                                </div>
+                                <a href="#" class="btn btn-primary"><i class="fas fa-cart-plus me-2"></i>خرید</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Book 4 -->
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <div class="book-card animate__animated animate__fadeInUp animate__delay-3s">
+                        <div class="position-relative">
+                            <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" class="card-img-top book-image" alt="نام کتاب">
+                            <span class="book-badge">جدید</span>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">انسان در جستجوی معنا</h5>
+                            <p class="card-text">تجربیات ویکتور فرانکل از اردوگاه کار اجباری و معنای زندگی</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <span class="price">۶۰,۰۰۰ تومان</span>
+                                </div>
+                                <a href="#" class="btn btn-primary"><i class="fas fa-cart-plus me-2"></i>خرید</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section id="categories" class="categories-section">
+        <div class="container">
+            <h2 class="text-center section-title lalezar animate__animated animate__fadeIn">دسته‌بندی‌های کتاب</h2>
+            
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="category-card animate__animated animate__fadeInLeft">
+                        <div class="category-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h4>روانشناسی</h4>
+                        <p>کتاب‌های خودشناسی، رشد فردی و روانشناسی</p>
+                        <a href="#" class="btn btn-outline-primary">مشاهده کتاب‌ها</a>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                    <div class="category-card animate__animated animate__fadeInUp">
+                        <div class="category-icon">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <h4>برنامه‌نویسی</h4>
+                        <p>آموزش زبان‌های برنامه‌نویسی و توسعه نرم‌افزار</p>
+                        <a href="#" class="btn btn-outline-primary">مشاهده کتاب‌ها</a>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                    <div class="category-card animate__animated animate__fadeInRight">
+                        <div class="category-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <h4>رمان و داستان</h4>
+                        <p>رمان‌های فارسی و خارجی، داستان‌های کوتاه</p>
+                        <a href="#" class="btn btn-outline-primary">مشاهده کتاب‌ها</a>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                    <div class="category-card animate__animated animate__fadeInLeft">
+                        <div class="category-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h4>کسب و کار</h4>
+                        <p>مدیریت، بازاریابی، کارآفرینی و اقتصاد</p>
+                        <a href="#" class="btn btn-outline-primary">مشاهده کتاب‌ها</a>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                    <div class="category-card animate__animated animate__fadeInUp">
+                        <div class="category-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <h4>سلامت و تناسب اندام</h4>
+                        <p>تغذیه، ورزش، سلامتی و سبک زندگی سالم</p>
+                        <a href="#" class="btn btn-outline-primary">مشاهده کتاب‌ها</a>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                    <div class="category-card animate__animated animate__fadeInRight">
+                        <div class="category-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <h4>آموزشی</h4>
+                        <p>کتاب‌های درسی، کمک آموزشی و دانشگاهی</p>
+                        <a href="#" class="btn btn-outline-primary">مشاهده کتاب‌ها</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-5">
+        <div class="container">
+            <h2 class="text-center section-title lalezar animate__animated animate__fadeIn">نظرات مشتریان</h2>
+            
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="testimonial-card animate__animated animate__fadeInLeft">
+                        <div class="testimonial-text">
+                            "خرید از کتاب ها دات شاپ تجربه‌ای عالی بود. کتاب‌ها با بسته‌بندی مناسب و در سریع‌ترین زمان ممکن به دستم رسید."
+                        </div>
+                        <div class="testimonial-author">مریم احمدی</div>
+                        <div class="text-warning">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="testimonial-card animate__animated animate__fadeInUp">
+                        <div class="testimonial-text">
+                            "تنوع کتاب‌ها در این سایت واقعا قابل تحسینه. هر کتابی که دنبالش بودم رو تونستم اینجا پیدا کنم."
+                        </div>
+                        <div class="testimonial-author">علی رضایی</div>
+                        <div class="text-warning">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="testimonial-card animate__animated animate__fadeInRight">
+                        <div class="testimonial-text">
+                            "پشتیبانی عالی و قیمت‌های مناسب از ویژگی‌های بارز این فروشگاهه. حتما دوباره خرید می‌کنم."
+                        </div>
+                        <div class="testimonial-author">سارا محمدی</div>
+                        <div class="text-warning">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8 text-center">
+                    <h3 class="lalezar mb-4 animate__animated animate__fadeInDown">عضویت در خبرنامه</h3>
+                    <p class="mb-4 animate__animated animate__fadeInUp">با عضویت در خبرنامه کتاب ها دات شاپ، از جدیدترین کتاب‌ها، تخفیف‌های ویژه و رویدادها مطلع شوید.</p>
+                    
+                    <form class="newsletter-form animate__animated animate__fadeInUp animate__delay-1s">
+                        <div class="input-group">
+                            <input type="email" class="form-control" placeholder="ایمیل خود را وارد کنید">
+                            <button class="btn newsletter-btn" type="submit">عضویت</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <h5 class="lalezar"><i class="fas fa-book me-2"></i>کتاب ها دات شاپ</h5>
+                    <p class="mt-3">فروشگاه اینترنتی تخصصی کتاب با بیش از ۱۰,۰۰۰ عنوان کتاب در دسته‌بندی‌های مختلف</p>
+                    <div class="social-icons mt-4">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 col-md-6 mb-4 footer-links">
+                    <h5>لینک‌های مفید</h5>
+                    <ul>
+                        <li><a href="#">خانه</a></li>
+                        <li><a href="#featured">کتاب‌های ویژه</a></li>
+                        <li><a href="#categories">دسته‌بندی‌ها</a></li>
+                        <li><a href="#testimonials">نظرات مشتریان</a></li>
+                        <li><a href="#">درباره ما</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 mb-4 footer-links">
+                    <h5>خدمات مشتریان</h5>
+                    <ul>
+                        <li><a href="#">پیگیری سفارش</a></li>
+                        <li><a href="#">روش‌های پرداخت</a></li>
+                        <li><a href="#">شرایط بازگرداندن کالا</a></li>
+                        <li><a href="#">سوالات متداول</a></li>
+                        <li><a href="#">قوانین و مقررات</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 mb-4 footer-links">
+                    <h5>تماس با ما</h5>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt me-2"></i> تهران، خیابان انقلاب</li>
+                        <li><i class="fas fa-phone me-2"></i> ۰۲۱-۱۲۳۴۵۶۷۸</li>
+                        <li><i class="fas fa-envelope me-2"></i> info@ketabha.shop</li>
+                        <li><i class="fas fa-clock me-2"></i> همه روزه ۹ صبح تا ۹ شب</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="text-center mt-5 pt-3 border-top">
+                <p>© ۱۴۰۳ - کلیه حقوق برای کتاب ها دات شاپ محفوظ است.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JS -->
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+            
+            // Back to top button
+            const backToTop = document.querySelector('.back-to-top');
+            if (window.scrollY > 300) {
+                backToTop.classList.add('active');
+            } else {
+                backToTop.classList.remove('active');
+            }
+        });
+        
+        // Back to top functionality
+        document.querySelector('.back-to-top').addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // Add animation on scroll
+        const animateOnScroll = function() {
+            const elements = document.querySelectorAll('.animate__animated');
+            
+            elements.forEach(element => {
+                const elementPosition = element.getBoundingClientRect().top;
+                const screenPosition = window.innerHeight / 1.2;
+                
+                if (elementPosition < screenPosition) {
+                    const animationClass = element.getAttribute('data-animate');
+                    if (animationClass) {
+                        element.classList.add(animationClass);
+                    }
+                }
+            });
+        };
+        
+        window.addEventListener('scroll', animateOnScroll);
+        window.addEventListener('load', animateOnScroll);
+        
+        // Add to cart animation
+        const addToCartButtons = document.querySelectorAll('.btn-primary');
+        addToCartButtons.forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const cartBadge = document.querySelector('.cart-badge');
+                let count = parseInt(cartBadge.textContent);
+                count++;
+                cartBadge.textContent = count;
+                
+                // Animation effect
+                cartBadge.style.animation = 'none';
+                setTimeout(() => {
+                    cartBadge.style.animation = 'bounce 2s infinite';
+                }, 10);
+                
+                // Button feedback
+                const originalText = button.innerHTML;
+                button.innerHTML = '<i class="fas fa-check me-2"></i>افزوده شد!';
+                button.classList.remove('btn-primary');
+                button.classList.add('btn-success');
+                
+                setTimeout(() => {
+                    button.innerHTML = originalText;
+                    button.classList.remove('btn-success');
+                    button.classList.add('btn-primary');
+                }, 2000);
+            });
+        });
+    </script>
+</body>
+</html>
